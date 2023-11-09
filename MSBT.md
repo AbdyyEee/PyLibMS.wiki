@@ -8,7 +8,7 @@ from LMS.Stream.Reader import Reader
 # Create the MSBT object
 msbt = MSBT()
 
-with open("Ballad.msbt", "rb+) as message:
+with open("Ballad.msbt", "rb+") as message:
     # Create the reader object 
     reader = Reader(message.read())
     # Read the MSBT
@@ -23,8 +23,10 @@ from LMS.Stream.Writer import Writer
 with open("Output.msbt", "rb+) as message:
     # Create the writer object with a byte stream
     data = b""
+    # Create the writer
     writer = Writer(data)
     msbt.write(writer)
+    # Write to the file 
     message.write(data)
 ```
 
@@ -40,10 +42,10 @@ message = msbt.TXT2.messages[index]
 # Provide the MSBP object when reading
 msbt.read(reader, msbp)
 ```
-If an error occurs, the attributes will be reverted back to the default bytes object. Some games define attribute structure within a single MSBP but vary it. 
+If an error occurs, the attributes will be reverted back to the default bytes object. Some games define attribute structure within a single MSBP but vary it between MSBT files. In that case attributes will just be raw byte objects.
 
 ### Presets
-Presets are generated python source files via a msbp that define functions for reading control tags. This allows for custom behavior and editing of what is parsed, and to provide more readability with tags.  or to An example of a read function and write function in this preset is the following:
+Presets are generated python source files via a MSBP that define functions for reading control tags. This allows for custom behavior and editing of what is parsed, and to provide more readability with tags. An example of a read function and write function in this preset is the following:
 ```py
 def read_System_Color(reader: Reader):
     data = {}
@@ -68,7 +70,7 @@ def write_System_Color(writer: Writer, data: dict):
     writer.write_uint8(int(data['a']))
 ```
 
-A preset can be generated for every function automatically using `generate_preset_msbp` function of the TXT2 class. In addition, the tag decoding mode must be set properly.
+A preset can be generated for every function automatically using `generate_preset_msbp` function of the TXT2 class. In addition, the tag decoding mode must be set properly. You can add additional functionality to preset function using the `Reader` and `Writer` classes in addition to writing custom python code.
 
 #### Tag Decoding Modes
 * `default` uses near Kuriimu syntax `[n0.4:]`, `[n0.3:00-00-00-FF]`,
