@@ -16,6 +16,18 @@ with open("Ballad.msbt", "rb+) as message:
 ```
 Now, you can access several attributes of the MSBT object through, `msbt.LBL1.labels`, `msbt.ATR1.attributes`, and `msbt.TXT2.messages`.
 
+### Writing 
+```py
+from LMS.Stream.Writer import Writer
+
+with open("Output.msbt", "rb+) as message:
+    # Create the writer object with a byte stream
+    data = b""
+    writer = Writer(data)
+    msbt.write(writer)
+    message.write(data)
+```
+
 ### Using labels to access data
 ```py
 index = msbt.LBL1.get_index_by_label("label_00")
