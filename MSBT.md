@@ -1,4 +1,4 @@
-MSBT, short for *M*essage *s*tudio *b*inary *t*ext is a file format used to store messages linked to labels. PylibMS offers several function used for dealing with these files. Currently, the `LBL1`, `ATR1` and `TXT2` blocks are the main ones supported.
+MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several function used for dealing with these files. Currently, the `LBL1`, `ATR1` and `TXT2` blocks are the main ones supported.
 
 ### Reading 
 ```py
@@ -65,7 +65,7 @@ A preset can be generated for every function automatically using `generate_prese
 # Generate the preset
 msbt.TXT2.generate_preset_msbt("example", msbp)
 
-# Import the preset dictionary from the generated files.
+# Import the preset dictionary from the generated file.
 from example import preset
 msbt.TXT2.set_preset(preset)
 
