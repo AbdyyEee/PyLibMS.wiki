@@ -13,7 +13,7 @@ from LMS.Project.MSBP import MSBP
 
 with open("Project.msbp", "rb") as project:
     msbp = MSBP()
-    reader = Reader(message.read())
+    reader = Reader(project.read())
     msbp.read(reader)
   
 with open("Message.msbt", "rb") as message:
