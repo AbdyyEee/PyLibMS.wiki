@@ -61,13 +61,13 @@ Reads an encoded tag from a stream. Used by `MSBT.write`
 ### `write_decoded_tag`
 Writes a decoded control tag to a stream. Used by `MSBT.write`
 ### `get_decoded_tag_information`
-#### Returns all the information of a decoded tag.
+Returns all the information of a decoded tag.
 ```py
 Tag_Utility.get_decoded_tag_information('<System::Color r="0" g="0 b="0" a="255>')
 # Returns {"group_name": "System", "tag_name": "Color", "parameters": {"r": "0", "g": "0", "b": "0", "a": "255"}}
 ```
 ### `get_str_parameter_representation`
-#### Returns the parameters in a dictionary as the formatted part of a tag.
+Returns the parameters in a dictionary as the formatted part of a tag.
 ```py
 Tag_Utility.get_str_parameter_representation({"r": "0", "g": "0", "b": "0", "a": "255"})
 # Returns '"r="0" g="0" b="0" a="255"'
