@@ -25,51 +25,51 @@ Encoded syntax can be fallen back to if a MSBP object is not provided but all ta
 ## Tag Utility
 Tag Utility is a static class that houses many tag related functions. 
 
-### `get_group_and_tag_names(tag: str) -> tuple[str, str]`
+### `get_group_and_tag_names`
 Returns a list of the group and tag name given a tag.
 ```py
 Tag_Utility.get_group_and_tag_names("<System::PageBreak>") # Returns (System, PageBreak)
 ```
-### `has_parameters(tag: str) -> bool`
+### `has_parameters`
 Returns if a tag has parameter or not.
 ```py
 Tag_Utility.has_parameters("<System::PageBreak>") # Returns False
 Tag_Utility.get_group_and_tag_names('<System::Size percent="2">') # Returns True
 ```
-### `is_tag(message: str) -> bool:`
+### `is_tag`
 Returns if the message is a tag. Note: All the function does is check if the message starts with `<` and ends with `>`, therefore those characters can't exist in the regular message.
-### `split_message_by_tag(message: str) -> list[str]:`
+### `split_message_by_tag`
 Splits a message by the control tags.
 ```py
 Tag_Utility.split_message_by_tag("Hello!<System::PageBreak>How are you?") 
 # ["Hello!", "<System::PageBreak>", "How are you?"]
 ```
-### `tag_encoded(tag: str) -> bool:`
+### `tag_encoded`
 Returns if a tag is encoded or not.
 ```py
 Tag_Utility.tag_encoded("<System::PageBreak>") # Returns False
 Tag_Utility.tag_encoded("<n0.4:>") # Returns True
 ```
-### `read_encoded_tag(reader: Reader) -> str:`
+### `read_encoded_tag`
 Reads an encoded tag from a stream. Used by `MSBT.read`
-### `read_decoded_tag(reader: Reader, msbp: MSBP) -> str:`
+### `read_decoded_tag`
 Reads a decoded tag from a stream. Used by `MSBT.read`
-### `write_encoded_tag(writer: Writer, tag: str) -> None:`
+### `write_encoded_tag`
 Reads an encoded tag from a stream. Used by `MSBT.write`
-### `write_decoded_tag(writer: Writer, tag: str, msbp: MSBP) -> None:`
+### `write_decoded_tag`
 #### Writes a decoded control tag to a stream.
-### `get_decoded_tag_information(tag: str) -> dict:`
+### `get_decoded_tag_information`
 #### Returns all the information of a decoded tag.
 ```py
 Tag_Utility.get_decoded_tag_information('<System::Color r="0" g="0 b="0" a="255>')
 # {"group_name": "System", "tag_name": "Color", "parameters": {"r": "0", "g": "0", "b": "0", "a": "255"}}
 ```
-### `get_str_parameter_representation(parameters: dict[str, str): -> str`
+### `get_str_parameter_representation`
 #### Returns the parameters in a dictionary as the formatted part of a tag.
 ```py
 Tag_Utility.get_str_parameter_representation({"r": "0", "g": "0", "b": "0", "a": "255"})
 
 # "r="0" g="0" b="0" a="255"
 ```
-### `get_dict_parameter_representation(tag: str): -> dict[str, str]`
+### `get_dict_parameter_representation`
 Returns the parameters of the tag in a dictionary.
