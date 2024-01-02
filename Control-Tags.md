@@ -14,6 +14,7 @@ from LMS.Project.MSBP import MSBP
 with open("Project.msbp", "rb") as project:
     msbp = MSBP()
     reader = Reader(message.read())
+    msbp.read(reader)
   
 with open("Message.msbt", "rb") as message:
     msbt = MSBT()
