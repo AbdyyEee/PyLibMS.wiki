@@ -1,1 +1,1 @@
-Welcome to the PylibMS wiki!
+PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats. 
