@@ -30,9 +30,6 @@ As an example, an attribute entry in a MSBT file about food could be the followi
 
 If any of the above occurs attributes will be reverted to byte objects.
 
-### Attribute Structure
-An attribute entry follows the structure `label:value`. To view how attributes are defined, use the `MSBP.get_attribute_structure` method.
-
 ## Methods
 ### `MSBT.ATR1.create_decoded_attribute` 
 Adds an attribute, setting each value to the default for each type. The default values are the following.
