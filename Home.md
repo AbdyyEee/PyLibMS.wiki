@@ -1,4 +1,4 @@
-PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats. 
+PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats on Nintendo 3DS and Wii U.
 
 ## What's supported?
 ### MSBT
