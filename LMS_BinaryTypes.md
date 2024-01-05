@@ -21,7 +21,7 @@ UINT32_0 = 2
 UINT32_1 = 5
 ```
 ### String type
-String types are `UInt32` values that is an offset to the string table in `ATR1`.
+String types are `UInt32` values that is an offset to the string table in `ATR1`. Each offset will be valid and point to a string even if empty.
 ```py
 STRING = 8
 ```
