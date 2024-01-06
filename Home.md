@@ -2,7 +2,7 @@ PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats on Nin
 
 ## What's supported?
 ### MSBT
-- Full reading and writing of the `LBL1`, `ATR1`, and `TXT2` blocks in little or big endian.
+- Full reading and writing of the `LBL1`, `ATR1`,`TXT2`, and `TSY1` blocks in little or big endian.
 - Complete tag decoding for system group and MSBP defined groups.
 - Several functions for dealing with control tags and its properties
 - Complete attrbute decoding for the `ATR1` block using a MSBP.
@@ -11,8 +11,6 @@ PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats on Nin
 - Retrieving the structure of tags and attributes.
 
 ## What's planned?
-### MSBT
-- TSY1 block support.
 ### MSBP
 - Complete writing.
 ### MSBF
