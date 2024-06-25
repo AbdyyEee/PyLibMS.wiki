@@ -11,7 +11,5 @@ PylibMS is a library for the Nintendo LMS (libMessageStudio) file formats on Nin
 - Retrieving the structure of tags and attributes.
 
 ## What's planned?
-### MSBP
-- Complete writing.
 ### MSBF
-- Implement the entire format from FLW3 editor with more functionality.
+- Implement the entire format from FLW3 editor with more functionality. 
