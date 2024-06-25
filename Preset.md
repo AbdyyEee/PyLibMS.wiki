@@ -22,7 +22,7 @@ Preset.create_preset_file("Preset.lua", msbp)
 ```
 
 ## Preset file structure
-The preset file includes functions for reading and writing each tag. Each tag has a wrapper function intended to return it's `read` and `write` methods. Basic structure is as follows:
+The preset file includes functions for reading and writing each tag. Each tag has a wrapper function intended to return it's `read` and `write` methods. Nothing needs to be called as it is all done when reading and writing, however you likely will need to edit the function. Basic structure is as follows:
 ```lua
 local function example()
     -- List items go here if a tag utilizes them
@@ -50,8 +50,7 @@ local function mii_nickname()
     return {read, write}
 end
 ```
-
-The idea behind using functions to decode tags comes from the fact that Nintendo does not make their MSBP defined structure for each tag 1:1 with the game. Effectively, they use a similar system to where functions can define their own behavior when reading tags. By using this, in case any error occurs while reading a tag, they can be edited directly via the stream. In addition, user defined behavior can be used in cases where the tag needs special reading.
+Parameter names follow what is in brackets when reading, to set the value. In writing, the parameter name is used to index a dictionary of the values. **Editing parameter names will cause errors.**
 
 ## Using Presets to decode tags
 ```py
@@ -65,6 +64,9 @@ msbt.read(reader_object, preset, msbp)
 ```
 
 **A MSBT object always has to be provided if using a preset.** In case any erorr occurs, default tags are reverted to.
+
+## The idea
+The idea behind using functions to decode tags comes from the fact that Nintendo does not make their MSBP defined structure for each tag 1:1 with the game. Effectively, they use a similar system to where functions can define their own behavior when reading tags. By using this, in case any error occurs while reading a tag, they can be edited directly via the stream. In addition, user defined behavior can be used in cases where the tag needs special reading.
 
 
 
