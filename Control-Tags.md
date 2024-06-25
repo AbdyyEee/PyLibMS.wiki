@@ -6,22 +6,9 @@ Using PylibMS, Control tags can be completely decoded. As an example:
 - Encoded (Kuriimu): `<n0.3:00-00-00-FF>`
 - Decoded (PylibMS): `<System::Color r="0" g="0" b="0" a="255">`
 
-PylibMS uses syntax directly from the offical libMessageStudio tool. To decode tags provide a valid msbp object when reading.
-```py
-from LMS.Message.MSBT import MSBT
-from LMS.Project.MSBP import MSBP
+Refer to [Presets](https://github.com/AbdyyEee/PylibMS/wiki/Preset) for how to decode tags.
 
-with open("Project.msbp", "rb") as project:
-    msbp = MSBP()
-    reader = Reader(project.read())
-    msbp.read(reader)
-  
-with open("Message.msbt", "rb") as message:
-    msbt = MSBT()
-    reader = Reader(message.read())
-    msbt.read(reader, msbp)
-```
-Encoded syntax can be fallen back to if a MSBP object is not provided but all tags from the system group, being `Ruby`, `Font`, `Size`, `Color` and `PageBreak` will automatically be decoded with or without a MSBP object.
+All tags from the system group, being `Ruby`, `Font`, `Size`, `Color` and `PageBreak` will automatically be decoded with or without a MSBP object.
 
 ## Tag Utility
 Tag Utility is a static class that houses many tag related functions. 
