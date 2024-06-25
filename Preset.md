@@ -61,6 +61,9 @@ preset.load_preset_file("Preset.lua")
 
 # Use it when reading a MSBT
 msbt.read(reader_object, preset, msbp)
+
+# Use it when writing a MSBT
+msbt.write(writer_object, preset, msbp)
 ```
 
 **A MSBT object always has to be provided if using a preset.** In case any erorr occurs, default tags are reverted to.
