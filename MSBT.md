@@ -84,7 +84,7 @@ for part in entry.message:
     # Catching encoded and decoded tags
     if isinstance(part, LMS_DecodedTag):
         ...
-    elif isinstane(part, LMS_EncodedTag):
+    elif isinstance(part, LMS_EncodedTag):
         ...
 ```
 ## Adding and modifying tags.
