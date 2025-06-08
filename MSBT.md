@@ -43,6 +43,25 @@ message.tags
 # >>> [<LMS.Message.Tag.LMS_Tag.LMS_EncodedTag object at 0x00>, <LMS.Message.Tag.LMS_Tag.LMS_DecodedTag object at 0x1>]
 ```
 For more info on tags, see [Control Tags](https://github.com/AbdyyEee/PylibMS/wiki/Control-Tags).
+## Attributes
+Attributes are containers of [fields](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field) mapped to each label in a MSBT file. These may be byte objects when encoded, and LMS_Fields when decoded, depending on if a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig) is provided.
+
+```py
+# Encoded attributes (by default)
+msbt = read_msbt(f)
+entry = msbt.get_entry("Entry00")
+entry.attribute
+# >>> b"\x01\x01\x00\x00"
+```
+```py
+# Decoded attributes
+msbt = read_msbt(f, attribute_config["Main"])
+entry = msbt.get_entry("Entry00")
+entry.attribute
+```
+```py
+# >>> {"RegionJP": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Disabled"), "RegionKR": LMS_Field(value="Disabled"))
+```
 ## Style Indexes
 The index of styles in a MSBP object is located in the MSBTEntry object through the `.style_index` property, and the style object can be accessed through a MSBP object.
 ```py
