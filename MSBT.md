@@ -28,18 +28,8 @@ entry.name
 entry = msbt.get_entry("Entry04")
 ```
 # Messages
-Text is accessed through a `LMS_MessageText` object. This class gives extra tag manipulation functionality.
-```py
-message = entry.message
-message.text
-# >>> "Hi"
-```
-Additonally, the list of control tags can be retrieved from the current message.
-```py
-message.tags
-# >>> [<LMS.Message.Tag.LMS_Tag.LMS_EncodedTag object at 0x00>, <LMS.Message.Tag.LMS_Tag.LMS_DecodedTag object at 0x1>]
-```
-Text is accessed through a `LMS_MessageText` object from a MSBTEntry. This class gives extra tag manipulation functionality.
+Text and control tag related data is accessed through a `LMS_MessageText` object. This class gives extra tag manipulation functionality.
+## Text
 ```py
 message = entry.message
 message.text
