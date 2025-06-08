@@ -26,7 +26,7 @@ entry = msbt.entries[4]
 entry.name 
 # >>> Entry04
 ```
-```
+```py
 # By name
 entry = msbt.get_entry("Entry04")
 ```
