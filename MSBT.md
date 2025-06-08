@@ -1,49 +1,29 @@
-MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several function used for dealing with these files. Currently, the `LBL1`, `ATR1` and `TXT2` blocks are the main ones supported.
+MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several function used for dealing with these files. Currently, the `LBL1`, `ATR1` and `TXT2`, and `TSY1` blocks are the main ones supported.
 
 ### Reading 
 ```py
-from LMS.Message.MSBT import MSBT
-from LMS.Stream.Reader import Reader
+from LMS.Message.MSBTStream import read_msbt
 
 # Create the MSBT object
-msbt = MSBT()
-
-with open("Ballad.msbt", "rb+") as message:
-    # Create the reader object 
-    reader = Reader(message.read())
-    # Read the MSBT
-    msbt.read(reader)
+with open("Drama.msbt", "rb+") as f:
+    msbt = read_msbt(f)
 ```
-Now, you can access several attributes of the MSBT object through, `msbt.LBL1.labels`, `msbt.ATR1.attributes`, and `msbt.TXT2.messages`.
 
 ### Writing 
 ```py
-from LMS.Stream.Writer import Writer
+from LMS.Message.MSBTStream import write_msbt
 
-with open("Output.msbt", "rb+) as message:
-    # Create the writer object with a byte stream
-    data = b""
-    # Create the writer
-    writer = Writer(data) 
-    # Write the MSBT
-    msbt.write(writer)
-    # Write to the file 
-    message.write(data)
+with open("Out.msbt", "wb") as f:
+    write_msbt(f, msbt)
 ```
-As an alternative, you can do the following if a variable is uneeded.
+
+## MSBTEntry
+Accessing relevant data is done through the [MSBTEntry](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/MSBTEntry.py) class. 
+
 ```py
-with open("Output.msbt", "rb+) as message:
-    # Create the writer object with a byte stream
-    writer = Writer(b"")
-    # Write the MSBT
-    msbt.write(writer)
-    # Write to the file 
-    message.write(writer.get_data())
+# By index
+entry = msbt.entries[4]
+# By name
+entry = msbt.get_entry("Entry04")
 ```
-### Control Tags
-See [Control Tags](https://github.com/AbdyyEee/PylibMS/wiki/Control-Tags)
-
-### Attributes
-See [Attributes](https://github.com/AbdyyEee/PylibMS/wiki/Attributes)
-
 
