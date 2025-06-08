@@ -23,7 +23,30 @@ Accessing relevant data is done through the [MSBTEntry](https://github.com/Abdyy
 ```py
 # By index
 entry = msbt.entries[4]
+entry.name 
+# >>> Entry04
+```
+```
 # By name
 entry = msbt.get_entry("Entry04")
 ```
-
+## Messages
+Text is accessed through a `LMS_MessageText` object. This class gives extra tag manipulation functionality.
+```py
+message = entry.message
+message.text
+# >>> "Hi"
+```
+Additonally, the list of control tags can be retrieved from the current message.
+```py
+message.tags
+# >>> [<LMS.Message.Tag.LMS_Tag.LMS_EncodedTag object at 0x00>, <LMS.Message.Tag.LMS_Tag.LMS_DecodedTag object at 0x1>]
+```
+For more info on tags, see [Control Tags](https://github.com/AbdyyEee/PylibMS/wiki/Control-Tags).
+## Style Indexes
+The index of styles in a MSBP object is located in the MSBTEntry object through the `.style_index` property, and the style object can be accessed through a MSBP object.
+```py
+index = entry.style_index
+style = msbp.styles[index]
+# >>> LMS.Project.Definitions.Style.LMS_Style object at 0x00
+```
