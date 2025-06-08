@@ -1,5 +1,13 @@
-TitleConfigs are configuration file used to alter how attributes, tags, and nodes are read. They come in the form of `yaml` files.
+TitleConfigs are configuration file used to alter how attributes, tags, and nodes are read. They come in the form of `yaml` files. They follow the structure of:
 
+```yaml
+tag_definitions:
+   - ...
+attribute_definitions: 
+   - ...
+node_definitions:
+   - ... 
+```
 # Properties
 ### ```attribute_configs``` 
 Dictionary of all the attribute configs mapped to their name.
@@ -30,22 +38,19 @@ from LMS.TitleConfig.Config import TitleConfig
 with open(path, "rb") as f:
     msbp = read_msbp(f)
 
-TitleConfig.generate_file("Config.yaml", msbp)
+TitleConfig.generate_file("Game.yaml", msbp)
 ```
 ## Attribute Configs
 Attribute configs describe the structure of each attribute entry so that they are able to be fully decoded. There may be multiple for one game. Here is an example format for a singular entry.
 
 ```yaml
-name: Main
-description: The main attribute entries.
+name: Song
+description: The attribute entries for all song MSBTs.
 definitions:
-  - name: Definition1
-    description: 'The first definition.'
-    datatype: uint8
-  - name: Definition2
-    description: 'The second definition.'
-    datatype: uint16
+   ... 
 ```
+Definitions follow the structure of a [ValueDefinition](ValueDefinition)
+
 The attribute is accessed by the name, and can be passed into `read_msbt` when reading.
 ```py
 from LMS.Message.MSBTStream import read_msbt
@@ -58,6 +63,65 @@ with open(path, "rb") as f:
     msbp = read_msbt(f, attribute_config=main_config)
 
 ```
+## Tag Configs
+Tag configs describe the structure of a specific, allowing them to be decoded. A Tag Group must be defined at the top of the `tag_definitions` key.
+```yaml
+tag_definitions:
+  groups:
+    1: Mii
+    2: MiiTalk
+    3: Date
+    4: Reference
+```
+To define a tag, the group index and tag index need to be specified. These can be found from their encoded representations. 
+```yaml
+  - name: Mother
+    group_index: 2 # -> MiiTalk
+    tag_index: 11
+    description: ''
+    parameters: 
+```
+Parameter definitions follow the structure of a [ValueDefinition](ValueDefinition)
 
+If the tag has parameters but the definitions for them are omitted, encoded tags will change from `[group_index:tag_index]` format to `[group_name:tag_name]` format. The parameters will remain encoded however. 
 
+Example full definition
+```yaml
+  - name: N_Year
+    group_index: 3 # -> Date
+    tag_index: 0 # First tag in the group
+    description: ''
+    parameters: # Parameter list
+    - name: buffer
+      description: ''
+      datatype: uint8
+    - name: zero
+      description: ''
+      datatype: list
+      list_items:
+      - 'False'
+      - 'True'
+    - name: format
+      description: ''
+      datatype: list
+      list_items:
+      - YYYY
+      - YY
+    - name: type
+      description: ''
+      datatype: list
+      list_items:
+      - Text
+      - Voice
+```
+This converts `[8:1 04-00-4D-00-72-00-08-00-4D-00-69-00-73-00-73-00]` to `[Gender:MyMii male="Mr" female="Miss"].
 
+## Value Definitions
+Attribute definitions and parameter tag definitions are defined by the following structure.
+```yaml
+- name: ''
+  description: ''
+  datatype: # Valid LMS_Datatype name
+  list_items: # Only if type LIST
+```
+The datatype must be the name of a [LMS_Datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype).
