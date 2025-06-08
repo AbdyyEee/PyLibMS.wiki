@@ -57,14 +57,26 @@ from LMS.Message.MSBTStream import read_msbt
 from LMS.TitleConfig.Config import TitleConfig
 
 game_config = TitleConfig.load_file("Game.yaml")
-main_config = game_config.attribute_configs["Main"]
+main_attrs = game_config.attribute_configs["Main"]
 
 with open(path, "rb") as f:
-    msbp = read_msbt(f, attribute_config=main_config)
+    msbp = read_msbt(f, attribute_config=main_attrs)
 
 ```
 ## Tag Configs
-Tag configs describe the structure of a specific, allowing them to be decoded. A Tag Group must be defined at the top of the `tag_definitions` key.
+Tag configs describe the structure of a specific, allowing them to be decoded. Example usage:
+```py
+from LMS.Message.MSBTStream import read_msbt
+from LMS.TitleConfig.Config import TitleConfig
+
+tag_config = TitleConfig.load_file("Game.yaml")
+
+with open(path, "rb") as f:
+    msbp = read_msbt(f, tag_config=tag_config)
+
+```
+
+To define a Tag first its Group must be defined at the top of the `tag_definitions` key.
 ```yaml
 tag_definitions:
   groups:
@@ -114,7 +126,7 @@ Example full definition
       - Text
       - Voice
 ```
-This converts `[8:1 04-00-4D-00-72-00-08-00-4D-00-69-00-73-00-73-00]` to `[Gender:MyMii male="Mr" female="Miss"].
+This converts `[8:1 04-00-4D-00-72-00-08-00-4D-00-69-00-73-00-73-00]` to `[Gender:MyMii male="Mr" female="Miss"]`.
 
 ## Value Definitions
 Attribute definitions and parameter tag definitions are defined by the following structure.
