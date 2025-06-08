@@ -124,7 +124,7 @@ entry.attribute
 ```py
 # >>> {"RegionJP": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Disabled"), "RegionKR": LMS_Field(value="Disabled"))
 ```
-## Style Indexes
+# Style Indexes
 The index of styles in a MSBP object is located in the MSBTEntry object through the `.style_index` property, and the style object can be accessed through a MSBP object.
 ```py
 index = entry.style_index
