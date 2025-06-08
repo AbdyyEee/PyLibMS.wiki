@@ -3,21 +3,21 @@
 ## LMS Types
 These types are the official LMS types used as their proper value definitions.
 ```py
-UINT8 
-UINT16
-UINT32 
-INT8
-INT16 
-INT32 
-FLOAT32 
+UINT8 # 1 byte
+UINT16 # 2 bytes
+UINT32 # 4 bytes
+INT8 # 1 byte
+INT16 # 2 bytes
+INT32 # 4 bytes
+FLOAT32 # 4 bytes
 STRING 
-LIST # Set values akin to an ENUM
+LIST # 1 byte
 ```
 ## Interface Types
 These types can be utilized over a real type to display a different value for a specific attribute. 
 ```py
-BOOL = "bool"
-BYTE = "byte"
+BOOL = "bool" # 1 byte
+BYTE = "byte" # 1 byte
 ```
-Note: both types are read as single bytes from a stream, and only are able to be set from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
+Note: Both types are only able to be set from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
 
