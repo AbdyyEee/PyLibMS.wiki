@@ -49,7 +49,7 @@ description: The attribute entries for all song MSBTs.
 definitions:
    ... 
 ```
-Definitions follow the structure of a [ValueDefinition](ValueDefinition)
+Definitions follow the structure of a [ValueDefinition](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig#value-definitions)
 
 The attribute is accessed by the name, and can be passed into `read_msbt` when reading.
 ```py
@@ -81,7 +81,7 @@ To define a tag, the group index and tag index need to be specified. These can b
     description: ''
     parameters: 
 ```
-Parameter definitions follow the structure of a [ValueDefinition](ValueDefinition)
+Parameter definitions follow the structure of a [ValueDefinition](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig#value-definitions)
 
 If the tag has parameters but the definitions for them are omitted, encoded tags will change from `[group_index:tag_index]` format to `[group_name:tag_name]` format. The parameters will remain encoded however. 
 
