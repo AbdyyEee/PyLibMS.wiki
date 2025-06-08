@@ -1,4 +1,4 @@
-MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several function used for dealing with these files. Currently, the `LBL1`, `ATR1` and `TXT2`, and `TSY1` blocks are the main ones supported.
+MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several functions used for dealing with these files. 
 
 ### Reading 
 ```py
