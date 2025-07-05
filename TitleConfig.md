@@ -28,8 +28,9 @@ For custom loading, the content can be directly specified using a string or dict
 content: str | dict
 config = TitleConfig.load_config(content)
 ```
-## Generating
-Configs can be created by utilizing a MSBP object.
+## Generating Custom Configs
+Custom configs can be created by utilizing a MSBP object.
+
 ```py
 from LMS.Project.MSBPRead import read_msbp
 from LMS.TitleConfig.Config import TitleConfig
@@ -39,6 +40,7 @@ with open(path, "rb") as f:
 
 TitleConfig.generate_file("Game.yaml", msbp)
 ```
+
 ## Attribute Configs
 Attribute configs describe the structure of each attribute entry so that they are able to be fully decoded. There may be multiple for one game. Here is an example format for a singular entry.
 
