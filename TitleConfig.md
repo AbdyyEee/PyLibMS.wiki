@@ -9,10 +9,9 @@ node_definitions:
    - ... 
 ```
 # Properties
-### ```attribute_configs``` 
-Dictionary of all the attribute configs mapped to their name.
-### ```tag_config``` 
-The tag config object for the title.
+* `attribute_configs`: Dictionary of all the attribute configs mapped to their name.
+* `tag_config`: The tag config object for the title.
+
 ## Loading
 TitleConfigs can be loaded in several ways, each of them return a `TitleConfig` object.
 ```py
