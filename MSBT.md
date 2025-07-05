@@ -52,16 +52,11 @@ Decoded tags are game specific, and are loaded from a [TitleConfig](https://gith
 
 ### Tag Properties
 Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/Tag/LMS_Tag.py). Both classes are children of the `LMS_TagBase` class, so they each share the following properties:
-### `group_index`
-The index of the group for the game
-### `tag_index` 
-The index of the tag in the group.
-### `parameters`
-The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
-### `group_name` 
-The name of the group for the game. This is optional.
-### `tag_name` 
-The name of the tag in the group. This is optional.
+* `group_index`: The index of the group for the game
+* `tag_index`: The index of the tag in the group.
+* `parameters`: The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
+* `group_name`: The name of the group for the game. This is optional.
+* `tag_name`: The name of the tag in the group. This is optional.
 
 ## Accessing tags
 The list of control tags can be retrieved from the current message.
