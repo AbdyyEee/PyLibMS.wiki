@@ -127,7 +127,6 @@ Example full definition
       - Text
       - Voice
 ```
-This converts `[8:1 04-00-4D-00-72-00-08-00-4D-00-69-00-73-00-73-00]` to `[Gender:MyMii male="Mr" female="Miss"]`.
 
 ## Value Definitions
 Attribute definitions and parameter tag definitions are defined by the following structure.
