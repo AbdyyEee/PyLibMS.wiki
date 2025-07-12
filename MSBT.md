@@ -91,7 +91,7 @@ message.append_encoded_tag(1, 3, ["00", "00", "00", "CD"]) #
 ```
 ```py
 # Appending an decoded tag (same as'[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]', only valid if a Config was used when reading)
-message.append_encoded_tag("Reference", "SpecialProduct, {"buffer": 0, "type": "Name", "sp": "Plural"})
+message.append_encoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
 Tags may also be added from their string representation.
 ```py
