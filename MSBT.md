@@ -87,7 +87,7 @@ Several functions can be utilized to add and modify control tags in messages.
 
 ```py
 # Appending an encoded tag (Same as '[1:3 00-00-00-CD])
-message.append_encoded_tag(1, 3, ["00", "00", "00", "CD"]) # 
+message.append_encoded_tag(1, 3, "00", "00", "00", "CD") 
 ```
 ```py
 # Appending an decoded tag (same as'[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]', only valid if a Config was used when reading)
@@ -118,7 +118,7 @@ entry.attribute
 # >>> {"RegionJP": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Enabled"), "RegionEU": LMS_Field(value="Disabled"), "RegionKR": LMS_Field(value="Disabled"))
 ```
 # Style Indexes
-The index of styles in a MSBP object is located in the MSBTEntry object through the `.style_index` property, and the style object can be accessed through a MSBP object.
+The index of styles in a MSBP object is located in the MSBTEntry object through the `style_index` property, and the style object can be accessed through a MSBP object.
 ```py
 index = entry.style_index
 style = msbp.styles[index]
