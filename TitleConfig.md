@@ -79,6 +79,17 @@ tag_config.silence_reading_errors = True
 ```
 Tags that have had their errors silenced will have an exclamation mark prefixing the group id to indicate it was silenced.
 
+# System Group
+Every single game that utilizes MSBT defines a tag group called `System`. These include the following set of tags:
+* `Ruby`
+* `Font`
+* `Size`
+* `Color`
+* `PageBreak`
+* `Reference` (switch)
+
+These are not by default read by PylibMS. You may create a custom configuration for your game (if it is not a preset already) and add [these]() definitions to them. 
+
 To define a Tag first its Group must be defined at the top of the `tag_definitions` key.
 ```yaml
 tag_definitions:
