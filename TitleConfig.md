@@ -135,7 +135,7 @@ Attribute definitions and parameter tag definitions are defined by the following
 ```yaml
 - name: ''
   description: ''
-  datatype: # Valid LMS_Datatype name
+  datatype: # LMS_Datatype Name or alias
   list_items: # Only if type LIST
 ```
-The datatype must be the name of a [LMS_Datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype).
+List of datatype names and aliases are located at the enum [LMS_Datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype).
