@@ -88,7 +88,7 @@ Every single game that utilizes MSBT defines a tag group called `System`. These 
 * `PageBreak`
 * `Reference` (switch)
 
-These are not by default read by PylibMS. You may create a custom configuration for your game (if it is not a preset already) and add [these]() definitions to them. 
+These are not by default read by PylibMS. You may create a custom configuration for your game (if it is not a preset already) and add [these]() definitions to them if you would like to read the System tags. 
 
 To define a Tag first its Group must be defined at the top of the `tag_definitions` key.
 ```yaml
