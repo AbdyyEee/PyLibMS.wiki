@@ -79,7 +79,7 @@ tag_config.silence_reading_errors = True
 ```
 Tags that have had their errors silenced will have an exclamation mark prefixing the group id to indicate it was silenced.
 
-# System Group
+## System Group
 Every single game that utilizes MSBT defines a tag group called `System`. These include the following set of tags:
 * `Ruby`
 * `Font`
