@@ -60,20 +60,22 @@ Tags parsed from PylibMS may be encoded or decoded. The type of tag is determine
 - Decoded: `[System:Color r="0" g="0" b="0" a="255"]`
 - Decoded: `[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]`
 
-The value preceding the colon is always the tag group, and value after is the index of the tag in that group. When a config is provided, they are replaced by their names. Tag groups are a container that group related tags together.
+The value preceding the colon is always the tag group, and value after is the index/name of the tag in that group. When a config is provided, they are replaced by their names. Tag groups are a container that group related tags together.
 
-Decoded tags are game specific, and are loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
+Tags modify messages in unique ways and are game-specifc. In some cases, closing tags (i.e `[/Group:Tag]` is a closing tag) may be used to indicate where the region the tag affects ends. 
 
 ### Tag Properties
-Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/lms/message/tag/lms_tag.py). They each share the following properties:
+Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/lms/message/tag/lms_tag.py). Both share the following properties:
 * `group_id`: The ID of the group.
 * `tag_index`: The index of the tag in the group.
 * `parameters`: The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
-* `is_closing`: Determines if the tag is a closing tag (i.e [/Group:Tag] is a closing tag).
+* `is_closing`: Determines if the tag is a closing tag 
 
 Decoded Specific attributes
 * `group_name`: The name of the group for the game. 
 * `tag_name`: The name of the tag in the group.
+
+Decoded tags loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
 
 ## Accessing tags
 The list of control tags can be retrieved from the current message.
@@ -111,7 +113,9 @@ message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name",
 Tags may also be added from their string representation.
 ```py
 message.append_tag_string('[1:3 00-00-00-CD]')
+message.append_tag_string('[/2:3]')
 message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
+message.append_tag_string('[/Edward:ToLowerRange]')
 ```
 ## Attributes
 Attributes are containers of [fields](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field) mapped to each label in a MSBT file. These may be byte objects when encoded, and LMS_Fields when decoded, depending on if a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig) is provided.
