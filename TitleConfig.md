@@ -32,11 +32,10 @@ config = TitleConfig.load_config(content)
 Custom configs can be created by utilizing a MSBP object.
 
 ```py
-from LMS.Project.MSBPRead import read_msbp
+from lms.project.msbtio import read_msbp_path
 from LMS.TitleConfig.Config import TitleConfig
 
-with open(path, "rb") as f:
-    msbp = read_msbp(f)
+msbp = read_msbp_path("path/to/msbp")
 
 TitleConfig.generate_file("Game.yaml", msbp)
 ```
@@ -54,8 +53,8 @@ Definitions follow the structure of a [ValueDefinition](https://github.com/Abdyy
 
 The attribute is accessed by the name, and can be passed into `read_msbt` when reading.
 ```py
-from LMS.Message.MSBTStream import read_msbt
-from LMS.TitleConfig.Config import TitleConfig
+from lms.message.msbtio import write_msbt
+from lms.titleconfig.configimport TitleConfig
 
 game_config = TitleConfig.load_file("Game.yaml")
 main_attrs = game_config.attribute_configs["Main"]
@@ -67,15 +66,18 @@ with open(path, "rb") as f:
 ## Tag Configs
 Tag configs describe the structure of a specific, allowing them to be decoded. Example usage:
 ```py
-from LMS.Message.MSBTStream import read_msbt
-from LMS.TitleConfig.Config import TitleConfig
+from lms.message.msbtio import read_msbt_path
+from lms.titleconfig.configimport TitleConfig
 
 tag_config = TitleConfig.load_file("Game.yaml")
-
-with open(path, "rb") as f:
-    msbp = read_msbt(f, tag_config=tag_config)
-
+msbt = read_msbt("path/to/msbt", tag_config=tag_config)
 ```
+Tag reading errors can be silenced through a `TagConfig`. 
+```py
+tag_config = TitleConfig.load_file("Game.yaml")
+tag_config.silence_reading_errors = True 
+```
+Tags that have had their errors silenced will have an exclamation mark prefixing the group id to indicate it was silenced.
 
 To define a Tag first its Group must be defined at the top of the `tag_definitions` key.
 ```yaml
