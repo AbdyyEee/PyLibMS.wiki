@@ -9,3 +9,4 @@
 - [LMS_Field](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field)
 ## TitleConfig
 - [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig)
+- [System Definitions](https://github.com/AbdyyEee/PylibMS/wiki/System-Tag-Definitions)
