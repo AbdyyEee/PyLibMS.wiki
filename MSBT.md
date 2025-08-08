@@ -65,12 +65,15 @@ The value preceding the colon is always the tag group, and value after is the in
 Decoded tags are game specific, and are loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
 
 ### Tag Properties
-Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/Tag/LMS_Tag.py). Both classes are children of the `LMS_TagBase` class, so they each share the following properties:
+Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/lms/message/tag/lms_tag.py). They each share the following properties:
 * `group_id`: The ID of the group.
 * `tag_index`: The index of the tag in the group.
 * `parameters`: The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
-* `group_name`: The name of the group for the game. This is optional.
-* `tag_name`: The name of the tag in the group. This is optional.
+* `is_closing`: Determines if the tag is a closing tag (i.e [/Group:Tag] is a closing tag).
+
+Decoded Specific attributes
+* `group_name`: The name of the group for the game. 
+* `tag_name`: The name of the tag in the group.
 
 ## Accessing tags
 The list of control tags can be retrieved from the current message.
