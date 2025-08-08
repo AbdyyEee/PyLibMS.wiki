@@ -1,19 +1,33 @@
 MSBT, short for **M**essage *S*tudio *B*inary *T*ext is a file format used to store messages linked to labels. PylibMS offers several functions used for dealing with these files. 
 # Reading 
 ```py
-from LMS.Message.MSBTStream import read_msbt
+from lms.message.msbtio import read_msbt_path
 
-# Create the MSBT object
-with open("Drama.msbt", "rb+") as f:
-    msbt = read_msbt(f)
+msbt = read_msbt_path("path/to/msbt")
+```
+A `BinaryIO` stream object can be passed in or raw bytes when reading. Useful for msbts embedded into archive files.
+```py
+from lms.message.msbtio import read_msbt
+
+with open("path/to/msbt", "rb") as f:
+    msbt = read_msbt(f) 
+
+raw = b"" # Data here
+msbt = read_msbt(raw)
 ```
 # Writing 
 ```py
-from LMS.Message.MSBTStream import write_msbt
+from LMS.Message.MSBTStream import write_msbt_path
 
-with open("Out.msbt", "wb") as f:
-    write_msbt(f, msbt)
+write_msbt_path("path/to/msbt", msbt)
 ```
+If the raw data is needed, `write_msbt` can be utilized
+```py
+from lms.message.msbtio import write_msbt
+
+raw_data = write_msbt(msbt)
+```
+
 # MSBTEntry
 Accessing relevant data is done through the [MSBTEntry](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/MSBTEntry.py) class. 
 
@@ -48,11 +62,11 @@ Tags parsed from PylibMS may be encoded or decoded. The type of tag is determine
 
 The value preceding the colon is always the tag group, and value after is the index of the tag in that group. When a config is provided, they are replaced by their names. Tag groups are a container that group related tags together.
 
-Decoded tags are game specific, and are loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig). This excludes the `System` group of tags, which are included in every game that utilizes LMS.
+Decoded tags are game specific, and are loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
 
 ### Tag Properties
 Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/Tag/LMS_Tag.py). Both classes are children of the `LMS_TagBase` class, so they each share the following properties:
-* `group_index`: The index of the group for the game
+* `group_id`: The ID of the group.
 * `tag_index`: The index of the tag in the group.
 * `parameters`: The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
 * `group_name`: The name of the group for the game. This is optional.
@@ -65,22 +79,20 @@ entry = msbt.get_entry("Entry00")
 entry.message.tags
 # >>> [<LMS.Message.Tag.LMS_Tag.LMS_EncodedTag object at 0x00>, <LMS.Message.Tag.LMS_Tag.LMS_DecodedTag object at 0x1
 ```
-The `LMS_MessageText` object is also to be iterated directly. It will split the message by any control tags, allowing you to loop given raw text and tags. With `isinstance`, you can access the tags mid iteration.
+The `LMS_MessageText` object is also to be iterated directly. It will split the message by any control tags, allowing you to loop given raw text and tags.
 ```py
-from LMS.Message.Tag.LMS_Tag import LMS_TagBase
+from lms.message.tags.lms_tag import LMS_EncodedTag, LMS_DecodedTag
 
 entry = msbt.get_entry("Entry00")
-for part in entry.message:
-    # Catching all tags
-    if isinstance(part, LMS_TagBase):
-        ...
 
 for part in entry.message:
-    # Catching encoded and decoded tags
-    if isinstance(part, LMS_DecodedTag):
-        ...
-    elif isinstance(part, LMS_EncodedTag):
-        ...
+    match part:
+       case LMS_DecodedTag():
+          ... # Decoded info actions
+       case LMS_EncodedTag():
+         ... # Encoded info actions
+       case _:
+         ... # String info actions
 ```
 ## Adding and modifying tags.
 Several functions can be utilized to add and modify control tags in messages.
@@ -91,7 +103,7 @@ message.append_encoded_tag(1, 3, "00", "00", "00", "CD")
 ```
 ```py
 # Appending an decoded tag (same as'[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]', only valid if a Config was used when reading)
-message.append_encoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
+message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
 Tags may also be added from their string representation.
 ```py
