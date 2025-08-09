@@ -1,5 +1,7 @@
 The following defines sets of variations for System tags. If certain definitions do not work, try alternative ones.
 
+Some games that have `MSBP` files already have their definitions for the `System` group. In some cases though, those definitions do not line up with what they are really use. If that is the case, the bottom definitions can be utilized instead.
+
 Ensure the `System` group is defined at the top of the config before adding the tags.
 
 ```yaml
