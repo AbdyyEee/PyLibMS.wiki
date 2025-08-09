@@ -1,4 +1,4 @@
-`LMS_Datatype` is an [enum](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Field/LMS_DataType.py) that represents the several data types for [tags](https://github.com/AbdyyEee/PylibMS/wiki/Control-Tags) and [attributes](https://github.com/AbdyyEee/PylibMS/wiki/Attributes).
+`LMS_Datatype` is an [enum](https://github.com/AbdyyEee/PylibMS/blob/main/lms/common/lms_datatype.py) that represents the several data types for [tags](https://github.com/AbdyyEee/PylibMS/wiki/Control-Tags) and [attributes](https://github.com/AbdyyEee/PylibMS/wiki/Attributes).
 
 ## LMS Types
 These types are the official LMS types used as their proper value definitions.
