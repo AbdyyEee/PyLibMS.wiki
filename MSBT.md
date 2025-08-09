@@ -75,6 +75,7 @@ Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects]
 Decoded Specific attributes
 * `group_name`: The name of the group for the game. 
 * `tag_name`: The name of the tag in the group.
+* `description`: The description of the tag.
 
 Decoded tags loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
 
