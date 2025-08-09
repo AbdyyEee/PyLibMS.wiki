@@ -60,7 +60,7 @@ game_config = TitleConfig.load_file("Game.yaml")
 main_attrs = game_config.attribute_configs["Main"]
 
 with open(path, "rb") as f:
-    msbp = read_msbt(f, attribute_config=main_attrs)
+    msbt = read_msbt(f, attribute_config=main_attrs)
 
 ```
 ## Tag Configs
