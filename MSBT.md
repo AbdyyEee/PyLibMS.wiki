@@ -11,7 +11,8 @@ from lms.message.msbtio import read_msbt
 
 with open("path/to/msbt", "rb") as f:
     msbt = read_msbt(f) 
-
+```
+```py
 raw = b"" # Data here
 msbt = read_msbt(raw)
 ```
