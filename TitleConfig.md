@@ -32,7 +32,7 @@ config = TitleConfig.load_config(content)
 Custom configs can be created by utilizing a MSBP object.
 
 ```py
-from lms.project.msbtio import read_msbp_path
+from lms.project.msbpread import read_msbp_path
 from LMS.TitleConfig.Config import TitleConfig
 
 msbp = read_msbp_path("path/to/msbp")
