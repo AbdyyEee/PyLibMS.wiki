@@ -7,7 +7,7 @@ group_map:
   0: 'System'
 ```
 
-# Ruby
+# Ruby [0:0]
 Most 3DS/Wii U/Switch games
 ```yaml
   - name: Ruby
@@ -32,8 +32,8 @@ Specific Switch/Wii U games
     - name: rt
       description: 'The ruby character to insert.'
       datatype: string
-```
-# Font
+``` 
+# Font [0:1]
 Most 3DS/Wii U/Switch games
 ``` yaml
   - name: Font
@@ -56,7 +56,7 @@ Specific Wii U/Switch games
       description: 'The font face index.'
       datatype: int16
 ```
-# Size
+# Size [0:2]
 ```yaml
   - name: Size
     group_id: 0
@@ -67,7 +67,7 @@ Specific Wii U/Switch games
       description: 'The size as a percentage'
       datatype: uint16
 ```
-# Color
+# Color [0:3]
 In most cases, rgba parameters are utilized. 
 ```yaml
   - name: Color
@@ -100,7 +100,7 @@ In specific Wii U/Switch games (usually ones without MSBP definitions)
       datatype: int16
 ```
 It can be easy to tell which definition to use, rgba encoded tags will always appear like `[0:3 XX-XX-XX-XX]` while ID tags will appear as `[0:3 XX-XX]`.
-# PageBreak
+# PageBreak [0:4]
 ```yaml
   - name: PageBreak
     group_id: 0
