@@ -51,7 +51,7 @@ message.text
 # >>> "Hi"
 ```
 ## Control Tags
-PylibMS offers additional tag viewing option and manipulation functions.
+Control tags are bb-code formatted form of tags that alters the properties of a message or inserts text. PylibMS offers additional tag viewing option and manipulation functions.
 
 ### Tag Formats
 Tags parsed from PylibMS may be encoded or decoded. The type of tag is determined by it's parameters. 
