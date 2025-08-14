@@ -77,7 +77,7 @@ Decoded Specific attributes
 * `tag_name`: The name of the tag in the group.
 * `description`: The description of the tag.
 
-Decoded tags loaded from a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig).
+Decoded tags loaded from a [TitleConfig](./TitleConfig).
 
 ## Accessing tags
 The list of control tags can be retrieved from the current message.
