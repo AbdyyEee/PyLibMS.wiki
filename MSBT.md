@@ -69,7 +69,7 @@ Tags modify messages in unique ways and are game-specifc. In some cases, closing
 Both types of tags are stored as `LMS_EncodedTag` and `LMS_DecodedTag` [objects](https://github.com/AbdyyEee/PylibMS/blob/main/lms/message/tag/lms_tag.py). Both share the following properties:
 * `group_id`: The ID of the group.
 * `tag_index`: The index of the tag in the group.
-* `parameters`: The parameters for the tag. May be a list of hex strings or a [Field map](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field).
+* `parameters`: The parameters for the tag. May be a list of hex strings or a [LMS_FieldMap](./LMS_FieldMap).
 * `is_closing`: Determines if the tag is a closing tag 
 
 Decoded Specific attributes
