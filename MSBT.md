@@ -155,3 +155,31 @@ index = entry.style_index
 style = msbp.styles[index]
 # >>> LMS.Project.Definitions.Style.LMS_Style object at 0x00
 ```
+# Creating a MSBT
+A new MSBT file may be created from scratch and entries can be added to it.
+```py
+from lms.message.msbt import MSBT
+msbt = MSBT()
+msbt.add_entry("Entry00") # Defaults to empty text
+msbt.add_entry("Entry01", text="Hello!")
+```
+It is worth noting that apart from `text`, if an entry adds an `atttribute` or `style_index`, every single entry must define one as well. Since MSBT files store data for every single entry in every single block (even if they may be unused).
+
+Pass in a config to add decoded attributes and tags
+```py
+from lms.titleconfig.config import TitleConfig
+
+config = TitleConfig.load_file("Config.yaml")
+
+msbt = MSBT(tag_config=config.tag_config, attribute_config=config.attribute_config["Main"])
+msbt.add_entry("Entry00")
+msbt.add_entry(
+    "Entry01",
+    text='Hello [System:Color r="255" g="0" b="0" a="255"]Bro[System:Color r="0" g="0" b="0" a="255"].',
+    attribute={
+        "text_speed": 3,
+        "fixed_width": False
+    },
+    style_index=2
+)
+```
