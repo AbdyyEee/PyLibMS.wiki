@@ -190,7 +190,7 @@ The default info for a MSBT object is:
 - UTF-8 Encoding
 - Version 3
 
-In order to change this, you can pass in a new `LMS_FileInfo` object into the class or update the `info` attribute existing in the class. 
+In order to change this, you can pass in a new `LMS_FileInfo` object into the class.
 
 ```py
 from lms.common.lms_fileinfo import LMS_FileInfo
@@ -198,12 +198,4 @@ from lms.fileio.encoding import FileEncoding
 
 file_info = LMS_FileInfo(is_big_endian=True, encoding=FileEncoding.UTF16, version=4)
 msbt = MSBT(info=file_info)
-```
-```py
-from lms.common.lms_fileinfo import LMS_FileInfo
-from lms.fileio.encoding import Encoding
-
-msbt = MSBT()
-msbt.info.is_big_endian = False 
-msbt.info.encoding = FileEncoding.UTF16
 ```
