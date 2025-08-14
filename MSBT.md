@@ -184,7 +184,13 @@ msbt.add_entry(
 )
 ```
 
-By default, the encoding for a new MSBT file is UTF-8, and the file is not big endian. In order to change this, you can pass in a new `LMS_FileInfo` object into the class or update the `info` attribute existing in the class. 
+The default info for a MSBT object is:
+
+- Little endian
+- UTF-8 Encoding
+- Version 3
+
+In order to change this, you can pass in a new `LMS_FileInfo` object into the class or update the `info` attribute existing in the class. 
 
 ```py
 from lms.common.lms_fileinfo import LMS_FileInfo
