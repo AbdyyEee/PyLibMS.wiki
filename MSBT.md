@@ -123,7 +123,7 @@ message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="
 message.append_tag_string('[/Edward:ToLowerRange]')
 ```
 You may also access and edit the parameters of the tags.
-```
+```py
 # Decoded Editing
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 field: LMS_Field = tag.parameters.get_field("buffer") 
