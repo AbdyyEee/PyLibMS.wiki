@@ -79,14 +79,7 @@ Decoded Specific attributes
 
 Decoded tags loaded from a [TitleConfig](./TitleConfig).
 
-## Accessing tags
-The list of control tags can be retrieved from the current message.
-```py
-entry = msbt.get_entry("Entry00")
-entry.message.tags
-# >>> [<LMS.Message.Tag.LMS_Tag.LMS_EncodedTag object at 0x00>, <LMS.Message.Tag.LMS_Tag.LMS_DecodedTag object at 0x1
-```
-The `LMS_MessageText` object is also to be iterated directly. It will split the message by any control tags, allowing you to loop given raw text and tags.
+The `LMS_MessageText` object can be iterated directly. It will split the message by any control tags, allowing you to loop given raw text and tags.
 ```py
 from lms.message.tags.lms_tag import LMS_EncodedTag, LMS_DecodedTag
 
@@ -101,6 +94,16 @@ for part in entry.message:
        case _:
          ... # String info actions
 ```
+Alternative option is importing the `is_tag` TypeGuard to catch both tag types.
+```py
+from lms.message.tags.lms_tag import is_tag
+
+for part in entry.message:
+    if is_tag(part):
+       ...
+```
+The list of control tags can be retrieved from the current message through the `message.tags` property.
+```
 ## Adding and modifying tags.
 Several functions can be utilized to add and modify control tags in messages.
 
@@ -109,8 +112,8 @@ Several functions can be utilized to add and modify control tags in messages.
 message.append_encoded_tag(1, 3, "00", "00", "00", "CD") 
 ```
 ```py
-# Appending an decoded tag (same as'[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]', only valid if a Config was used when reading)
-message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
+# Appending an decoded tag, the resulting tag is returned
+tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
 Tags may also be added from their string representation.
 ```py
@@ -118,6 +121,13 @@ message.append_tag_string('[1:3 00-00-00-CD]')
 message.append_tag_string('[/2:3]')
 message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
 message.append_tag_string('[/Edward:ToLowerRange]')
+```
+You may also access and edit the parameters of the tags.
+```
+# Decoded Editing
+tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
+field: LMS_Field = tag.parameters.get_field("buffer") 
+tag.parameters.set_value("buffer", 1)
 ```
 ## Attributes
 Attributes are containers of [fields](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Field) mapped to each label in a MSBT file. These may be byte objects when encoded, and LMS_Fields when decoded, depending on if a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig) is provided.
