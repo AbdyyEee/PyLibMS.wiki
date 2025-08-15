@@ -18,7 +18,7 @@ TitleConfigs can be loaded in several ways, each of them return a `TitleConfig` 
 # From a preset
 config = TitleConfig.load_preset("Tomodachi Life")
 ```
-Full list of valid [Presets](https://github.com/AbdyyEee/PylibMS/tree/main/LMS/TitleConfig/Presets).
+Full list of valid [Presets](https://github.com/AbdyyEee/PylibMS/tree/main/lms/titleconfig/presets). Make an issue with a Preset file if you want to officially add one to the library.
 ```py
 # From file path
 config = TitleConfig.load_file("Configs/Title.yaml")
