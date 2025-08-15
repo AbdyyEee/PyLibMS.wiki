@@ -5,16 +5,12 @@ from lms.message.msbtio import read_msbt_path
 
 msbt = read_msbt_path("path/to/msbt")
 ```
-A `BinaryIO` stream object can be passed in or raw bytes when reading. Useful for msbts embedded into archive files.
+An `IOBase`, `BytesIO`, `memoryview`, `bytes` stream object can be passed instead when reading. Useful for msbts embedded into archive files.
 ```py
 from lms.message.msbtio import read_msbt
 
-with open("path/to/msbt", "rb") as f:
-    msbt = read_msbt(f) 
-```
-```py
-raw = b"" # Data here
-msbt = read_msbt(raw)
+stream = b"" # Data here
+msbt = read_msbt(stream) 
 ```
 # Writing 
 ```py
