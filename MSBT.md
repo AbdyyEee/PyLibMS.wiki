@@ -128,8 +128,8 @@ You may also access and edit the parameters of the tags.
 ```py
 # Decoded Editing
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
-field: LMS_Field = tag.parameters.get_field("buffer") 
-tag.parameters.set_value("buffer", 1)
+buffer_field = tag.parameters["buffer"] 
+tag.parameters["buffer"] = 43
 ```
 # Attributes
 Attributes are [LMS_FieldMaps](./LMS_FieldMap) mapped to each label in a MSBT file. These may be byte objects when encoded, and LMS_Fields when decoded, depending on if a [TitleConfig](https://github.com/AbdyyEee/PylibMS/wiki/TitleConfig) is provided.
