@@ -106,7 +106,7 @@ for part in entry.message:
 ```
 The list of control tags can be retrieved from the current message through the `message.tags` property.
 
-## Adding and modifying tags.
+### Adding and modifying tags.
 Several functions can be utilized to add and modify control tags in messages.
 
 ```py
