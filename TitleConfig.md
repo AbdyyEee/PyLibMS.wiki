@@ -25,7 +25,6 @@ config = TitleConfig.load_file("Configs/Title.yaml")
 ```
 For custom loading, the content can be directly specified using a string or dictionary.
 ```py
-content: str | dict
 config = TitleConfig.load_config(content)
 ```
 ## Generating Custom Configs
