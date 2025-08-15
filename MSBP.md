@@ -6,7 +6,7 @@ from lms.project.msbpread import read_msbp_path
 
 msbp = read_msbp_path("path/to/file.msbp")
 ```
-An `IOBase`, `BytesIO`, `bytearray`, `memoryview`, or `bytes` stream object can be passed instead when reading.
+Any `IOBase`, `BytesIO`, `bytearray`, `memoryview`, or `bytes` stream object can be passed instead when reading.
 ```py
 stream = b"" # Data here
 msbt = read_msbp(stream) 
