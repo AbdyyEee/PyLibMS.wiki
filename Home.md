@@ -3,11 +3,10 @@ Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary f
 ## What's supported?
 ### MSBT
 - Full reading and writing of the `LBL1`, `ATR1`,`TXT2`, and `TSY1` blocks in little or big endian.
-- Complete tag decoding for System group.
 - Configuration files to allow for decoding of game defined tag groups and attributes.
 ### MSBP
 - Complete reading of every block in little or big endian.
-- Retrieving the structure of tags and attributes.
+- Retrieving the structure of colors, attributes, tags styles and source files.
 
 ## What's in the works/planned?
 ### MSBF
