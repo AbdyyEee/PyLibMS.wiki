@@ -6,7 +6,7 @@ from lms.project.msbpread import read_msbp_path
 
 msbp = read_msbp_path("path/to/file.msbp")
 ```
-A `BinaryIO` stream object can be passed in or raw bytes when reading.
+An `IOBase`, `BytesIO`, `memoryview`, or `bytes` stream object can be passed instead when reading. Useful for msbts embedded into archive files.
 ```py
 stream = b"" # Data here
 msbt = read_msbp(stream) 
