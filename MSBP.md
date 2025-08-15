@@ -17,4 +17,10 @@ msbt = read_msbp(stream)
 stream = BytesIO(b"")
 msbt = read_msbp(stream) 
 ```
-```
+# Properties
+* `colors`
+* `attribute_definitions`
+* `tag_groups`
+* `styles`
+# `source_files`
+      
