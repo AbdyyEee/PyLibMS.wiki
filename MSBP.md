@@ -1,0 +1,1 @@
+MSBP, short for **M**essage *S*tudio *B*inary *P*roject is a file format used to store metadata for [MSBT](./MSBT) files. PylibMS offers several functions used for dealing with these files. 
