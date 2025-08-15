@@ -11,6 +11,12 @@ from lms.message.msbtio import read_msbt
 
 stream = b"" # Data here
 msbt = read_msbt(stream) 
+
+stream = memoryview(b"")
+msbt = read_msbt(stream) 
+
+stream = BytesIO(b"")
+msbt = read_msbt(stream) 
 ```
 # Writing 
 ```py
