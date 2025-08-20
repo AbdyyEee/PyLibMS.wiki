@@ -169,7 +169,7 @@ style = msbp.styles[index]
 A new MSBT file may be created from scratch and entries can be added to it.
 ```py
 from lms.message.msbt import MSBT
-form lms.message.msbtentry import MSBTEntry
+from lms.message.msbtentry import MSBTEntry
 
 msbt = MSBT()
 msbt.add_entry(MSBTEntry("Entry00")) # Defaults to empty text
