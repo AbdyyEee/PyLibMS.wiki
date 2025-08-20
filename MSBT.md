@@ -126,10 +126,10 @@ tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="
 ```
 Tags may also be added from their string representation.
 ```py
-message.append_tag_string('[1:3 00-00-00-CD]')
-message.append_tag_string('[/2:3]')
-message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
-message.append_tag_string('[/Edward:ToLowerRange]')
+tag = message.append_tag_string('[1:3 00-00-00-CD]')
+tag = message.append_tag_string('[/2:3]')
+tag = message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
+tag = message.append_tag_string('[/Edward:ToLowerRange]')
 ```
 You may also access and edit the parameters of the tags.
 ```py
