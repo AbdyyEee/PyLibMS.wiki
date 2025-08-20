@@ -9,7 +9,7 @@ node_definitions:
    - ... 
 ```
 # Properties
-* `attribute_configs`: Dictionary of all the attribute configs mapped to their name.
+* `attribute_configs`: tuple of all the attribute configs.
 * `tag_config`: The tag config object for the title.
 
 ## Loading
@@ -56,7 +56,7 @@ from lms.message.msbtio import write_msbt
 from lms.titleconfig.configimport TitleConfig
 
 game_config = TitleConfig.load_file("Game.yaml")
-main_attrs = game_config.attribute_configs["Main"]
+main_attrs = game_config.get_attribute_config("Main")
 
 with open(path, "rb") as f:
     msbt = read_msbt(f, attribute_config=main_attrs)
