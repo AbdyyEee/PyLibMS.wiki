@@ -178,6 +178,7 @@ It is worth noting that apart from `text`, if an entry adds an `atttribute` or `
 Pass in a config to add decoded attributes and tags
 ```py
 from lms.titleconfig.config import TitleConfig
+from lms.message.msbtentry import MSBTEntry
 
 config = TitleConfig.load_file("Config.yaml")
 
