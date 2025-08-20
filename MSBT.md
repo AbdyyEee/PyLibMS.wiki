@@ -31,18 +31,25 @@ from lms.message.msbtio import write_msbt
 raw_data = write_msbt(msbt)
 ```
 
-# MSBTEntry
-Accessing relevant data is done through the [MSBTEntry](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/MSBTEntry.py) class. 
+# [MSBTEntry](https://github.com/AbdyyEee/PylibMS/blob/main/LMS/Message/MSBTEntry.py)
+MSBTEntries are a container for all the data stored per label entry in the MSBT.
 
+## Properties
+* `name`: the name (sometimes called label) of the entry.
+* `message`: the message text object of the entry.
+* `attribute`: the attribute for the entry.
+* `style_index`: the style index of the entry.
+
+## Accessing
 ```py
 # By index
-entry = msbt.entries[4]
-entry.name 
-# >>> Entry04
-```
-```py
+entry = msbt.get_entry_by_index(4)
 # By name
-entry = msbt.get_entry("Entry04")
+entry = msbt.get_entry_by_name("Entry04")
+```
+## Deleting
+```py
+msbt.delete_entry(entry)
 ```
 # Messages
 Text and control tag related data is accessed through a `LMS_MessageText` object. This class gives extra tag manipulation functionality.
