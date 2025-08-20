@@ -92,7 +92,7 @@ The `LMS_MessageText` object can be iterated directly. It will split the message
 ```py
 from lms.message.tags.lms_tag import LMS_EncodedTag, LMS_DecodedTag
 
-entry = msbt.get_entry("Entry00")
+entry = msbt.get_entry_by_name("Entry00")
 
 for part in entry.message:
     match part:
@@ -143,15 +143,16 @@ Attributes are [LMS_FieldMaps](./LMS_FieldMap) mapped to each label in a MSBT fi
 
 ```py
 # Encoded attributes (by default)
-msbt = read_msbt(f)
-entry = msbt.get_entry("Entry00")
+msbt = read_msbt(stream)
+entry = msbt.get_entry_by_name("Entry00")
 entry.attribute
 # >>> b"\x01\x01\x00\x00"
 ```
 ```py
 # Decoded attributes
-msbt = read_msbt(f, attribute_config["Main"])
-entry = msbt.get_entry("Entry00")
+main_attr_config = config.get_attribute_config("Main")
+msbt = read_msbt(stream, attribute_config=main_attr_config)
+entry = msbt.get_entry_by_name("Entry00")
 entry.attribute
 ```
 ```py
@@ -181,8 +182,7 @@ from lms.titleconfig.config import TitleConfig
 config = TitleConfig.load_file("Config.yaml")
 
 msbt = MSBT(tag_config=config.tag_config, attribute_config=config.attribute_config["Main"])
-msbt.add_entry("Entry00")
-msbt.add_entry(
+msbt.add_entry(MSBTEntry(
     "Entry01",
     text='Hello [System:Color r="255" g="0" b="0" a="255"]Bro[System:Color r="0" g="0" b="0" a="255"].',
     attribute={
@@ -190,7 +190,7 @@ msbt.add_entry(
         "fixed_width": False
     },
     style_index=2
-)
+))
 ```
 
 The default info for a MSBT object is:
