@@ -169,9 +169,11 @@ style = msbp.styles[index]
 A new MSBT file may be created from scratch and entries can be added to it.
 ```py
 from lms.message.msbt import MSBT
+form lms.message.msbtentry import MSBTEntry
+
 msbt = MSBT()
-msbt.add_entry("Entry00") # Defaults to empty text
-msbt.add_entry("Entry01", text="Hello!")
+msbt.add_entry(MSBTEntry("Entry00")) # Defaults to empty text
+msbt.add_entry(MSBTEntry("Entry01", message="Hello!"))
 ```
 It is worth noting that apart from `text`, if an entry adds an `atttribute` or `style_index`, every single entry must define one as well. Since MSBT files store data for every single entry in every single block (even if they may be unused).
 
@@ -193,7 +195,6 @@ msbt.add_entry(MSBTEntry(
     style_index=2
 ))
 ```
-
 The default info for a MSBT object is:
 
 - Little endian
