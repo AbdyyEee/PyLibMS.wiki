@@ -166,12 +166,12 @@ style = msbp.styles[index]
 # >>> LMS.Project.Definitions.Style.LMS_Style object at 0x00
 ```
 # Creating a MSBT
-A new MSBT file may be created from scratch and entries can be added to it.
+A new MSBT file may be created from scratch using the `new` classmethod and entries can be added to it.
 ```py
 from lms.message.msbt import MSBT
 from lms.message.msbtentry import MSBTEntry
 
-msbt = MSBT()
+msbt = MSBT.new()
 msbt.add_entry(MSBTEntry("Entry00")) # Defaults to empty text
 msbt.add_entry(MSBTEntry("Entry01", message="Hello!"))
 ```
@@ -184,7 +184,7 @@ from lms.message.msbtentry import MSBTEntry
 
 config = TitleConfig.load_file("Config.yaml")
 
-msbt = MSBT(tag_config=config.tag_config, attribute_config=config.attribute_config["Main"])
+msbt = MSBT.new(tag_config=config.tag_config, attribute_config=config.attribute_config["Main"])
 msbt.add_entry(MSBTEntry(
     "Entry01",
     text='Hello [System:Color r="255" g="0" b="0" a="255"]Bro[System:Color r="0" g="0" b="0" a="255"].',
@@ -200,13 +200,13 @@ The default info for a MSBT object is:
 - Little endian
 - UTF-8 Encoding
 - Version 3
+- Section count 2
 
-In order to change this, you can pass in a new `LMS_FileInfo` object into the class.
+These parameters can be modified if needed. 
 
 ```py
 from lms.common.lms_fileinfo import LMS_FileInfo
 from lms.fileio.encoding import FileEncoding
 
-file_info = LMS_FileInfo(is_big_endian=True, encoding=FileEncoding.UTF16, version=4)
-msbt = MSBT(info=file_info)
+msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF16, version=4)
 ```
