@@ -198,7 +198,7 @@ msbt.add_entry(MSBTEntry(
 The default info for a MSBT object is:
 
 - Little endian
-- UTF-8 Encoding
+- UTF-16 Encoding
 - Version 3
 - Section count 2
 
