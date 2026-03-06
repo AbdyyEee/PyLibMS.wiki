@@ -204,9 +204,8 @@ The default info for a MSBT object is:
 
 These parameters can be modified if needed. 
 
-```py
-from lms.common.lms_fileinfo import LMS_FileInfo
+```p
 from lms.fileio.encoding import FileEncoding
 
-msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF16, version=4)
+msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF8, version=4)
 ```
