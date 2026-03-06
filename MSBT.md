@@ -88,7 +88,7 @@ Decoded Specific attributes
 
 Decoded tags loaded from a [TitleConfig](./TitleConfig).
 
-The `LMS_MessageText` object can be iterated directly. It will split the message by any control tags, allowing you to loop given raw text and tags.
+Internally,`LMS_MessageText` stores message data as a list splitting the text by its tags. As a result, the object can be iterated directly, allowing you to loop given raw text and tags.
 ```py
 from lms.message.tags.lms_tag import LMS_EncodedTag, LMS_DecodedTag
 
@@ -101,7 +101,7 @@ for part in entry.message:
        case LMS_EncodedTag():
          ... # Encoded info actions
        case _:
-         ... # String info actions
+         ... # Anything to do with raw text
 ```
 Alternative option is importing the `is_tag` TypeGuard to catch both tag types.
 ```py
@@ -124,7 +124,7 @@ message.append_encoded_tag(1, 3, "00", "00", "00", "CD")
 # Appending an decoded tag, the resulting tag is returned
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
-Tags may also be added from their string representation.
+Tags may also be added from their string representation. It'll automatically detect if the argument is an encoded or decoded tag.
 ```py
 tag = message.append_tag_string('[1:3 00-00-00-CD]')
 tag = message.append_tag_string('[/2:3]')
