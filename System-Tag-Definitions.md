@@ -59,6 +59,7 @@ Specific Wii U/Switch games
       datatype: int16
 ```
 # Size `[0:2]`
+`Size` tends to stay consistent between games.
 ```yaml
   - name: Size
     group_id: 0
@@ -103,6 +104,7 @@ In specific Wii U/Switch games (usually ones without MSBP definitions)
 ```
 It can be easy to tell which definition to use, rgba encoded tags will always appear like `[0:3 XX-XX-XX-XX]` while ID tags will appear as `[0:3 XX-XX]`.
 # PageBreak `[0:4]`
+`Pagebreak` tends to stay consistent between games.
 ```yaml
   - name: PageBreak
     group_id: 0
