@@ -117,12 +117,12 @@ The list of control tags can be retrieved from the current message through the `
 Several functions can be utilized to add and modify control tags in messages. In both cases, the resulting tag that was created is returned to the user.
 
 ```py
-# Appending an encoded tag (Same as '[1:3 00-00-00-CD])
+# Appending an encoded tag (Same as '[1:3 00-00-00-CD]')
 tag = message.append_encoded_tag(1, 3, 0x00, 0x00 , 0x16, 0xCD)
 ```
 Note: if you are attempting to add an uneven amount of parameters, the byte `0xCD` will automatically be appended to the parameter list. 
 ```py
-# Appending an decoded tag
+# Appending an decoded tag (Same as '[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]')
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
 Tags may also be added from their string representation. It'll automatically detect if the argument is an encoded or decoded tag.
@@ -132,7 +132,7 @@ tag = message.append_tag_string('[/2:3]')
 tag = message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
 tag = message.append_tag_string('[/Edward:ToLowerRange]')
 ```
-You may also access and edit the parameters of the tags. Values are verified when they are modified, so ensure they follow the boundaries of the [datatype](./LMS_Datatype)
+You may also access and edit the parameters of the tags. Values are verified when they are modified, so ensure they follow the boundaries of the [datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype).
 ```py
 # Decoded Editing
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
@@ -205,7 +205,7 @@ The default info for a MSBT object is:
 
 These parameters can be modified if needed. 
 
-```p
+```py
 from lms.fileio.encoding import FileEncoding
 
 msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF8, version=4)
@@ -213,6 +213,6 @@ msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF8, version=4)
 
 If your MSBT uses the `NLI1` section, this can be specified as an argument.
 
-```p
+```py
 msbt = MSBT.new(uses_nli1=True, encoding=FileEncoding.UTF8, version=4)
 ```
