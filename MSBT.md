@@ -209,3 +209,9 @@ from lms.fileio.encoding import FileEncoding
 
 msbt = MSBT.new(is_big_endian=True, encoding=FileEncoding.UTF8, version=4)
 ```
+
+If your MSBT uses the `NLI1` section, this can be specified as an argument.
+
+```p
+msbt = MSBT.new(uses_nli1=True, encoding=FileEncoding.UTF8, version=4)
+```
