@@ -114,14 +114,15 @@ for part in entry.message:
 The list of control tags can be retrieved from the current message through the `message.tags` property.
 
 ### Adding and modifying tags.
-Several functions can be utilized to add and modify control tags in messages.
+Several functions can be utilized to add and modify control tags in messages. In both cases, the resulting tag that was created is returned to the user.
 
 ```py
 # Appending an encoded tag (Same as '[1:3 00-00-00-CD])
-message.append_encoded_tag(1, 3, "00", "00", "00", "CD") 
+tag = message.append_encoded_tag(1, 3, 0x00, 0x00 , 0x16, 0xCD)
 ```
+Note: if you are attempting to add an uneven amount of parameters, the byte `0xCD` will automatically be appended to the parameter list. 
 ```py
-# Appending an decoded tag, the resulting tag is returned
+# Appending an decoded tag
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
 ```
 Tags may also be added from their string representation. It'll automatically detect if the argument is an encoded or decoded tag.
@@ -131,7 +132,7 @@ tag = message.append_tag_string('[/2:3]')
 tag = message.append_tag_string('[Reference:SpecialProduct buffer="0" type="Name" sp="Plural"]']
 tag = message.append_tag_string('[/Edward:ToLowerRange]')
 ```
-You may also access and edit the parameters of the tags.
+You may also access and edit the parameters of the tags. Values are verified when they are modified, so ensure they follow the boundaries of the [datatype](./LMS_Datatype)
 ```py
 # Decoded Editing
 tag = message.append_decoded_tag("Reference", "SpecialProduct", buffer=0, type="Name", sp="Plural")
