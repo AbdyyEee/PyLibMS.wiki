@@ -15,7 +15,7 @@ These types are the official LMS types used as their proper value definitions.
 | STRING    | `str`                          | 4    |
 
 ## Interface Types
-These types can be utilized over a real type to display a different value for a specific attribute. 
+These types can be utilized over a `u8` to display a different value for a specific attribute. 
 | Name    | Alias  |
 |---------|--------|
 | BOOLEAN | `bool` |
