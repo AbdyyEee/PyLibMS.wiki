@@ -20,7 +20,7 @@ msbt = read_msbt(stream)
 ```
 # Writing 
 ```py
-from LMS.Message.MSBTStream import write_msbt_path
+from lms.message.msbtio import write_msbt_path
 
 write_msbt_path("path/to/msbt", msbt)
 ```
