@@ -1,4 +1,4 @@
-Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary file formats from Nintendo. Supports MSBT and MSBP and future to be MSBF.
+Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary file formats from Nintendo. Supports MSBT, MSBP, MSBF.
 
 ## What's supported?
 ### MSBT
@@ -7,7 +7,6 @@ Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary f
 ### MSBP
 - Complete reading of every block in little or big endian.
 - Retrieving the structure of colors, attributes, tags styles and source files.
-
-## What's in the works/planned?
 ### MSBF
-* Implementing the format is in the works.
+- Reading and writing of the file format.
+- Configuration files allow for decoding of nodes and parameters.
