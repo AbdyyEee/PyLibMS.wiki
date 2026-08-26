@@ -180,6 +180,8 @@ A definition follows the format:
     description: ''
 ```
 
+The id is the `condition_id` or `action_id` of the node. Access that attribute directly through the node object. The parameter type must also match one of its node.  If needed, you may have multiple definitions assigned to one id if they have varying parameter types too.
+
 Parameter type must follow the table below:
 
 | Pararmeter Type | Alias      | Description                    |
@@ -192,9 +194,9 @@ Parameter type must follow the table below:
 | `STRING`        | `str`      | String value.                  |
 | `PARAM_32_1`    |  `p32_1`    | 32 bit alternate value.        |
 
-By default, PyLibMS interprets parameter values as signed integers, this can be changed if you believe it is wrong by specifying a [datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype) in the parameter field.
+By default, PyLibMS interprets parameter values as signed integers, this can be changed if you believe it is wrong by specifying a [datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype) in the parameter field. Ensure `list_items` is defined if the `LIST` datatype is being used.
 
-```
+```yaml
 - id: 1
   name: SetupPrompt
   parameter_type: PARAM_32_0
