@@ -11,6 +11,7 @@ node_definitions:
 # Properties
 * `attribute_configs`: tuple of all the attribute configs.
 * `tag_config`: The tag config object for the title.
+* `node_config`: The node configuration for this title.
 
 ## Loading
 TitleConfigs can be loaded in several ways, each of them return a `TitleConfig` object.
@@ -63,7 +64,7 @@ with open(path, "rb") as f:
 
 ```
 ## Tag Configs
-Tag configs describe the structure of a specific, allowing them to be decoded. Example usage:
+Tag configs describe the structure of a specific tag, allowing them to be decoded. Example usage:
 ```py
 from lms.message.msbtio import read_msbt_path
 from lms.titleconfig.configimport TitleConfig
@@ -151,3 +152,54 @@ Attribute definitions and parameter tag definitions are defined by the following
 `list_items` is only valid if the datatype is `LIST`.
 
 List of datatype names and aliases are located at [LMS_Datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype).
+
+# Node Configurations
+Node configs describe the structure of a specific node, allowing them to be decoded. Example usage:
+```py
+from lms.flowchart.msbfio import read_msbf_path
+from lms.titleconfig.configimport TitleConfig
+
+node_config = TitleConfig.load_file("Game.yaml").node_config
+msbf = read_msbf_path("path/to/msbf", config=node_config)
+```
+Node definitions are grouped into branch or event nodes, which must be defined under the node definitions key.
+```yaml
+node_definitions:
+  branch:
+     ... 
+  event:
+    ...
+```
+A definition follows the format:
+```yaml
+- id: 0
+  name: EvaluateExpression
+  parameter_type: string
+  parameters:
+  - name: exp
+    description: ''
+```
+
+Parameter type must follow the table below:
+
+| Pararmeter Type |   | Alias      | Description                    |
+|-----------------|---|------------|--------------------------------|
+| `PARAM_32_0`    |   | `p32_0`    | 32 bit value.                  |
+| `PARAM_16_16`   |   | `p16_16`   | Two 16 bit values.             |
+| `PARAM_8_8_16`  |   | `p8_8_16`  | Three values.                  |
+| `PARAM_16_8_8`  |   | `p16_8_8`  | Three values, different order. |
+| `PARAM_8_8_8_8` |   | `p8_8_8_8` | Four values.                   |
+| `STRING`        |   | `str`      | String value.                  |
+| `PARAM_32_1`    |   | `p32_1`    | 32 bit alternate value.        |
+
+By default, PyLibMS interprets parameter values as signed integers, this can be changed if you believe it is wrong by specifying a [datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype) in the parameter field.
+
+```
+- id: 1
+  name: SetupPrompt
+  parameter_type: PARAM_32_0
+  parameters:
+  - name: val
+    datatype: uint32
+    description: ''
+```
