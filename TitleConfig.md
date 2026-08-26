@@ -170,6 +170,7 @@ node_definitions:
   event:
     ...
 ```
+
 A definition follows the format:
 ```yaml
 - id: 0
@@ -177,7 +178,16 @@ A definition follows the format:
   parameter_type: string
   parameters:
   - name: exp
-    description: ''
+```
+Example `p8_8_16` definition
+```yaml
+- id: 4
+  name: MoveCharacterToCoords
+  parameter_type: p8_8_16
+  parameters:
+  - name: x
+  - name: y
+  - name: z
 ```
 
 The id is the `condition_id` or `action_id` of the node. Access that attribute directly through the node object. The parameter type must also match one of its node.  If needed, you may have multiple definitions assigned to one id if they have varying parameter types too.
