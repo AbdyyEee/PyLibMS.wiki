@@ -182,15 +182,15 @@ A definition follows the format:
 
 Parameter type must follow the table below:
 
-| Pararmeter Type |   | Alias      | Description                    |
-|-----------------|---|------------|--------------------------------|
-| `PARAM_32_0`    |   | `p32_0`    | 32 bit value.                  |
-| `PARAM_16_16`   |   | `p16_16`   | Two 16 bit values.             |
-| `PARAM_8_8_16`  |   | `p8_8_16`  | Three values.                  |
-| `PARAM_16_8_8`  |   | `p16_8_8`  | Three values, different order. |
-| `PARAM_8_8_8_8` |   | `p8_8_8_8` | Four values.                   |
-| `STRING`        |   | `str`      | String value.                  |
-| `PARAM_32_1`    |   | `p32_1`    | 32 bit alternate value.        |
+| Pararmeter Type | Alias      | Description                    |
+|-----------------|------------|--------------------------------|
+| `PARAM_32_0`    | `p32_0`    | 32 bit value.                  |
+| `PARAM_16_16`   | `p16_16`   | Two 16 bit values.             |
+| `PARAM_8_8_16`  | `p8_8_16`  | Three values.                  |
+| `PARAM_16_8_8`  | `p16_8_8`  | Three values, different order. |
+| `PARAM_8_8_8_8` | `p8_8_8_8` | Four values.                   |
+| `STRING`        | `str`      | String value.                  |
+| `PARAM_32_1`    |  `p32_1`    | 32 bit alternate value.        |
 
 By default, PyLibMS interprets parameter values as signed integers, this can be changed if you believe it is wrong by specifying a [datatype](https://github.com/AbdyyEee/PylibMS/wiki/LMS_Datatype) in the parameter field.
 
