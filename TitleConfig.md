@@ -198,7 +198,7 @@ Parameter type must follow the table below:
 |-----------------|------------|--------------------------------|
 | `PARAM_32_0`    | `p32_0`    | 32 bit value.                  |
 | `PARAM_16_16`   | `p16_16`   | Two 16 bit values.             |
-| `PARAM_8_8_16`  | `p8_8_16`  | Three values.                  |
+| `PARAM_8_8_16`  | `p8_8_16`  | Three values (two 8 bits, then 16 bit)               |
 | `PARAM_16_8_8`  | `p16_8_8`  | Three values, different order. |
 | `PARAM_8_8_8_8` | `p8_8_8_8` | Four values.                   |
 | `STRING`        | `str`      | String value.                  |
