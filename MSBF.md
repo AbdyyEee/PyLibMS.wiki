@@ -6,7 +6,7 @@ from lms.flowchart.msbfio import read_msbf_path
 
 msbf = read_msbf_path("path/to/msbf")
 ```
-Any `IOBase`, `BytesIO`, `bytearray`, `memoryview`, or `bytes` stream object can be passed instead when reading. Useful for msbts embedded into archive files.
+Any `IOBase`, `BytesIO`, `bytearray`, `memoryview`, or `bytes` stream object can be passed instead when reading. Useful for msbf files embedded into archive files.
 ```py
 from lms.flowchart.msbfio import read_msbf
 
