@@ -25,7 +25,7 @@ from lms.flowchart.msbfio import write_msbf_path
 
 write_msbt_path("path/to/msbf", msbf)
 ```
-```
+
 If the raw data is needed, `write_msbf` can be utilized
 ```py
 from lms.message.msbfio import write_msbf
