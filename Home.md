@@ -8,5 +8,5 @@ Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary f
 - Complete reading of every block in little or big endian.
 - Retrieving the structure of colors, attributes, tags styles and source files.
 ### MSBF
-- Reading and writing of the file format.
+- Reading and writing of the file format, built for `FLW3`.
 - Configuration files allow for decoding of nodes and parameters.
