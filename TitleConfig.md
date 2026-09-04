@@ -17,9 +17,14 @@ node_definitions:
 TitleConfigs can be loaded in several ways, each of them return a `TitleConfig` object.
 ```py
 # From a preset
-config = TitleConfig.load_preset("Tomodachi Life")
+TitleConfig.download_preset("Tomodachi Life NA-EU")
 ```
+Downloads a preset into `{cwd}/presets` folder, use `TitleConfig.load_file` to load the preset.
+
 Full list of valid [Presets](https://github.com/AbdyyEee/PylibMS/tree/main/lms/titleconfig/presets). Make an issue with a Preset file if you want to officially add one to the library.
+
+To check if a preset has an update, run `TitleConfig.preset_has_update`. 
+
 ```py
 # From file path
 config = TitleConfig.load_file("Configs/Title.yaml")
