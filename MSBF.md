@@ -53,7 +53,7 @@ node_count = len(balloon)
 
 ## Accessing Nodes
 To access a node from the flowchart, you may do so in two ways.
-```
+```py
 # By MSBF object
 node = msbf.nodes[21]
 
