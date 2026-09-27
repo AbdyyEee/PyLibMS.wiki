@@ -53,7 +53,11 @@ node_count = len(balloon)
 
 ## Accessing Nodes
 To access a node from the flowchart, you may do so in two ways.
-```py
+```
+# By MSBF object
+node = msbf.nodes[21]
+
+# By container flowchart
 balloon = msbf.flowcharts["balloon"]
 
 # Using id of node on the object itself
@@ -70,17 +74,26 @@ In order for the MSBF file to understand a node is apart of the flowchart, it mu
 balloon = msbf.flowcharts["balloon"]
 
 node = LMS_EventNode.new(LMS_NodeParameterType.STRING, "Bro", 29)
-balloon.register_node(node)
+
+# Register without flowchart
+msbf.register_node(node)
+
+# Register with flowchart
+msbf.register_node(node, balloon)
 ```
 
 The node will obtain an id once it is registered to the flowchart.
 
-## Deleting Nodes
+## Destroying and Deregistering Nodes
 To remove a node, reference that node by the id. The flowchart will set the child of the previous node to the node after the one that is deleted.
 ```py
+# Destroying nodes (kills all references)
+msbf.destroy_node(21)
+
+# Deregister node from individual flowchart
 balloon = msbf.flowcharts["balloon"]
 
-balloon.remove_node(21)
+balloon.deregister_node(21)
 ```
 
 ## Dangling Nodes
