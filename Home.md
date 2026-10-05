@@ -1,4 +1,4 @@
-Python library built in Python 3.12+ or the libMessageStudio (LMS) proprietary file formats from Nintendo. Supports MSBT, MSBP, MSBF.
+Python library built in Python 3.11+ or the libMessageStudio (LMS) proprietary file formats from Nintendo. Supports MSBT, MSBP, MSBF.
 
 ## What's supported?
 ### MSBT
